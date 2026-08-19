@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>St. Merry's High School</title>
+    <script type="text/javascript">
+      // GitHub Pages SPA redirect to HashRouter
+      (function() {
+        var path = window.location.pathname;
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        
+        // Find the repo base or route path
+        var segments = path.split('/').filter(Boolean);
+        var base = '';
+        var route = '';
+        
+        if (segments.length > 0) {
+          // If deployed to username.github.io/repo-name
+          base = '/' + segments[0];
+          route = '/' + segments.slice(1).join('/');
+        } else {
+          base = '';
+          route = '/';
+        }
+        
+        if (route && route !== '/') {
+          window.location.replace(base + '/#' + route + search + hash);
+        } else {
+          window.location.replace(base + '/#/' + search + hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to St. Merry's High School...</p>
+  </body>
+</html>
